@@ -54,7 +54,7 @@ public class MethodDefinition extends SwJarAnalyzerCodeDefinition {
   }
 
   public EnumSet<Flag> getFlags() {
-    return this.flags;
+    return EnumSet.copyOf(this.flags);
   }
 
   public boolean isFlagSet(final Flag flag) {

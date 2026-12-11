@@ -1,5 +1,7 @@
 package nl.ramsolutions.sw.magik.jaranalyzer;
 
+import edu.umd.cs.findbugs.annotations.CheckForNull;
+import edu.umd.cs.findbugs.annotations.Nullable;
 import java.util.List;
 import java.util.Set;
 
@@ -10,7 +12,7 @@ public final class MethodPragma {
       Set.of("basic", "advanced", "restricted", "debug");
 
   private final List<String> keywords;
-  private final String moduleName;
+  @Nullable private final String moduleName;
   private final List<String> documentation;
 
   /**
@@ -20,7 +22,7 @@ public final class MethodPragma {
    *     "private", "internal"]}).
    * @param moduleName Module name from the {@code class_info} pragma line, used as the topic.
    */
-  public MethodPragma(final List<String> keywords, final String moduleName) {
+  public MethodPragma(final List<String> keywords, @Nullable final String moduleName) {
     this(keywords, moduleName, List.of());
   }
 
@@ -34,7 +36,9 @@ public final class MethodPragma {
    *     from {@code class_info}, with leading/trailing blank lines trimmed.
    */
   public MethodPragma(
-      final List<String> keywords, final String moduleName, final List<String> documentation) {
+      final List<String> keywords,
+      @Nullable final String moduleName,
+      final List<String> documentation) {
     this.keywords = List.copyOf(keywords);
     this.moduleName = moduleName;
     this.documentation = List.copyOf(documentation);
@@ -86,7 +90,8 @@ public final class MethodPragma {
     return this.keywords.stream().filter(CLASSIFY_LEVELS::contains).findFirst().orElse(null);
   }
 
-  /** Returns the module name used as the pragma topic. */
+  /** Returns the module name used as the pragma topic, if any. */
+  @CheckForNull
   public String getModuleName() {
     return this.moduleName;
   }

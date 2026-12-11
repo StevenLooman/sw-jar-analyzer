@@ -17,7 +17,7 @@ public class ProcDefinition extends SwJarAnalyzerCodeDefinition {
       final String javaMethodName,
       final @Nullable String procName) {
     super(path, javaTypeName, javaMethodName);
-    this.procName = procName.isBlank() ? ANONYMOUS_PROC : procName;
+    this.procName = procName == null || procName.isBlank() ? ANONYMOUS_PROC : procName;
   }
 
   public String getProcName() {

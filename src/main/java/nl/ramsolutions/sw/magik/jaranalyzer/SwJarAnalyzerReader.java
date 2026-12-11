@@ -25,7 +25,7 @@ import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
 
 /** Magik lib reader. */
-public class SwJarAnalyzerReader {
+public final class SwJarAnalyzerReader {
 
   private static final String DIRECTORY_LIBS = "libs";
 
@@ -82,8 +82,8 @@ public class SwJarAnalyzerReader {
   private void readProductLibs() throws IOException {
     final BiPredicate<Path, BasicFileAttributes> pred =
         (path, basicFileAttributes) -> {
-          final String filename = path.getFileName().toString();
-          return filename.toLowerCase(Locale.ROOT).endsWith(".jar");
+          final Path filename = path.getFileName();
+          return filename != null && filename.toString().toLowerCase(Locale.ROOT).endsWith(".jar");
         };
     for (final Path productDir : this.productPaths) {
       final Path libsDir = productDir.resolve(DIRECTORY_LIBS);

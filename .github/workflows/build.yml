@@ -26,4 +26,4 @@ jobs:
           restore-keys: ${{ runner.os }}-m2
       # Runs the unit tests and the spotless formatting check.
       - name: Test and package
-        run: mvn --batch-mode --update-snapshots verify
+        run: ./mvnw --batch-mode --update-snapshots verify

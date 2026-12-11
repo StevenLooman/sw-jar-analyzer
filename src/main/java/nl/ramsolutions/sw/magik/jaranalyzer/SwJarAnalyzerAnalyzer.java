@@ -73,9 +73,9 @@ public final class SwJarAnalyzerAnalyzer {
    *
    * @param javaClassName Name of Java class.
    * @param javaMethodName Name of Java method.
-   * @return Magik method name, if known.
+   * @return Magik method name.
+   * @throws IllegalStateException If the Java class/method combination is not known.
    */
-  @CheckForNull
   public SwJarAnalyzerCodeDefinition getElement(
       final String javaClassName, final String javaMethodName) {
     final Map<String, SwJarAnalyzerCodeDefinition> methodNameMap = this.getMethodNameMap();
