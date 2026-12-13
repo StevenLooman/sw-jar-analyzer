@@ -1,0 +1,9 @@
+fixture_product_config config_product
+
+title
+	Config product for the sw-jar-analyzer fixture product
+end
+
+description
+	Config product for the sw-jar-analyzer fixture product.
+end
